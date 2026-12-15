@@ -1,4 +1,4 @@
-import { Effects } from "@crowbartools/firebot-custom-scripts-types/types/effects";
+import type { Trigger } from "@crowbartools/firebot-types";
 import { playlistSummaryFromDetails } from "./utils/spotify/player/playlist";
 
 export const emptySearchCategory = <T>(): SpotifySearchCategory<T> => ({
@@ -287,7 +287,7 @@ export const testUser: SpotifyUserProfile = {
   },
 };
 
-export const testTrigger: Effects.Trigger = {
+export const testTrigger: Trigger = {
   type: "manual",
   metadata: {
     username: "some username",

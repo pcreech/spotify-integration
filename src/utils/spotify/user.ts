@@ -1,7 +1,7 @@
 import { SpotifyService } from "@utils/spotify";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 import { now } from "@utils/time";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 
 export default class SpotifyProfileService {
   private readonly spotify: SpotifyService;

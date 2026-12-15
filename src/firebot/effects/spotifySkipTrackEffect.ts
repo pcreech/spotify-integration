@@ -1,5 +1,5 @@
 import { spotify } from "@/main";
-import { Firebot } from "@crowbartools/firebot-custom-scripts-types";
+import type { EffectType } from "@crowbartools/firebot-types";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 
 export enum SpotifySkipTarget {
@@ -9,7 +9,7 @@ export enum SpotifySkipTarget {
 
 type EffectParams = { target: string };
 
-export const SpotifySkipTrackEffect: Firebot.EffectType<EffectParams> = {
+export const SpotifySkipTrackEffect: EffectType<EffectParams> = {
   definition: {
     id: "skip-track",
     name: "Spotify Premium: Skip Track",

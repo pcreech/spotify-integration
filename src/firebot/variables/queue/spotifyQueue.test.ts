@@ -35,7 +35,7 @@ describe("Spotify - Queue Replace Variable", () => {
   });
 
   it("returns entire queue with expected number of tracks when not passed argument", async () => {
-    const response = await SpotifyQueueVariable.evaluator(
+    const response = await SpotifyQueueVariable.evaluator!(
       testTrigger,
       undefined
     );
@@ -45,7 +45,7 @@ describe("Spotify - Queue Replace Variable", () => {
 
   it("returns single track from queue when passed index", async () => {
     for (let i = 0; i < testQueue.length; i++) {
-      const response = await SpotifyQueueVariable.evaluator(
+      const response = await SpotifyQueueVariable.evaluator!(
         testTrigger,
         `${i}`
       );
@@ -55,7 +55,7 @@ describe("Spotify - Queue Replace Variable", () => {
 
   it("returns field of single track from queue when passed index and field", async () => {
     for (let i = 0; i < testQueue.length; i++) {
-      const response = await SpotifyQueueVariable.evaluator(
+      const response = await SpotifyQueueVariable.evaluator!(
         testTrigger,
         `${i}.title`
       );
@@ -64,12 +64,12 @@ describe("Spotify - Queue Replace Variable", () => {
   });
 
   it("returns empty string if index is less than 0", async () => {
-    const response = await SpotifyQueueVariable.evaluator(testTrigger, "-1");
+    const response = await SpotifyQueueVariable.evaluator!(testTrigger, "-1");
     expect(response).toBe("");
   });
 
   it("returns empty string if index is out of bounds", async () => {
-    const response = await SpotifyQueueVariable.evaluator(
+    const response = await SpotifyQueueVariable.evaluator!(
       testTrigger,
       `${testQueue.length}`
     );
@@ -77,12 +77,12 @@ describe("Spotify - Queue Replace Variable", () => {
   });
 
   it("returns empty string if index is not a number", async () => {
-    const response = await SpotifyQueueVariable.evaluator(testTrigger, "a");
+    const response = await SpotifyQueueVariable.evaluator!(testTrigger, "a");
     expect(response).toBe("");
   });
 
   it("returns empty string if passed invalid field", async () => {
-    const response = await SpotifyQueueVariable.evaluator(
+    const response = await SpotifyQueueVariable.evaluator!(
       testTrigger,
       "0.field"
     );
@@ -94,7 +94,7 @@ describe("Spotify - Queue Replace Variable", () => {
       .spyOn(spotify.player.queue, "getSummaryAsync")
       .mockResolvedValue([]);
 
-    const response = await SpotifyQueueVariable.evaluator(
+    const response = await SpotifyQueueVariable.evaluator!(
       testTrigger,
       undefined
     );
@@ -106,7 +106,7 @@ describe("Spotify - Queue Replace Variable", () => {
       .spyOn(spotify.player.queue, "getSummaryAsync")
       .mockResolvedValue([]);
 
-    const response = await SpotifyQueueVariable.evaluator(testTrigger, "0");
+    const response = await SpotifyQueueVariable.evaluator!(testTrigger, "0");
     expect(response).toBe("");
   });
 
@@ -115,7 +115,7 @@ describe("Spotify - Queue Replace Variable", () => {
       .spyOn(spotify.player.queue, "getSummaryAsync")
       .mockResolvedValue([]);
 
-    const response = await SpotifyQueueVariable.evaluator(
+    const response = await SpotifyQueueVariable.evaluator!(
       testTrigger,
       "0.title"
     );

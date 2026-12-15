@@ -1,7 +1,9 @@
+import { namespace } from "@/shared/constants";
+
 export const SpotifyEventSource = {
-  id: "oceanity-spotify",
-  name: "Spotify by Oceanity",
-  description: "Events related to Oceanity's Spotify integration",
+  id: namespace,
+  name: "Spotify Integration",
+  description: "Events related to the unofficial Spotify integration",
   events: [
     {
       id: "lyrics-changed",

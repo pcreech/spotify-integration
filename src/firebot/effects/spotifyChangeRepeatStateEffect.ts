@@ -1,12 +1,12 @@
 import { spotify } from "@/main";
-import { Firebot } from "@crowbartools/firebot-custom-scripts-types";
+import type { EffectType } from "@crowbartools/firebot-types";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 
 type EffectParams = {
   repeatState: SpotifyRepeatState;
 };
 
-export const SpotifyChangeRepeatStateEffect: Firebot.EffectType<EffectParams> =
+export const SpotifyChangeRepeatStateEffect: EffectType<EffectParams> =
   {
     definition: {
       id: "change-repeat-state",

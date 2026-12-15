@@ -1,4 +1,4 @@
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 import { SpotifyApiService } from "./api";
 import SpotifyAuthService from "./auth";
 import { SpotifyEventService } from "./events";

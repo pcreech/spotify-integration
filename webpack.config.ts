@@ -14,7 +14,10 @@ module.exports = {
     libraryTarget: "commonjs2",
     libraryExport: "default",
     path: path.resolve(__dirname, "./dist"),
-    filename: `${packageJson.scriptOutputName}.js`,
+    filename: `${packageJson.pluginOutputName}.js`,
+  },
+  externals: {
+    "@crowbartools/firebot-types": "commonjs @crowbartools/firebot-types",
   },
   plugins: [
     new CopyWebpackPlugin({

@@ -1,5 +1,5 @@
 import { spotify } from "@/main";
-import { ReplaceVariable } from "@crowbartools/firebot-custom-scripts-types/types/modules/replace-variable-manager";
+import { ReplaceVariable } from "@crowbartools/firebot-types";
 
 export const SpotifyPlaylistUrlVariable: ReplaceVariable = {
   definition: {

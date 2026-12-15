@@ -1,6 +1,6 @@
 import { version as localVersion } from "@/main";
 import ResponseError from "@/models/responseError";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 
 export const VersionCheckEndpoint: ApiEndpoint = [
   "/version",
@@ -37,7 +37,7 @@ export async function checkRemoteVersionAsync(
 
   try {
     const githubPackageResponse = await fetch(
-      "https://raw.githubusercontent.com/Oceanity/firebot-spotify/main/package.json"
+      "https://raw.githubusercontent.com/pcreech/spotify-integration/main/package.json"
     );
     remoteVersion = (await githubPackageResponse.json()).version;
 

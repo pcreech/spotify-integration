@@ -1,9 +1,8 @@
-import { integrationManager, logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 import { integration } from "@/spotifyIntegration";
 import { SpotifyService } from "@utils/spotify";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 import { now } from "@utils/time";
-import { namespace } from "@/main";
 
 export default class SpotifyAuthService {
   private spotify: SpotifyService;
@@ -21,11 +20,7 @@ export default class SpotifyAuthService {
    * @return {boolean} True if the integration is linked, false otherwise.
    */
   public get isLinked(): boolean {
-    try {
-      return integrationManager.getIntegrationById(namespace).definition.linked;
-    } catch (error) {
-      return false;
-    }
+    return integration?.connected === true && integration.auth !== null;
   }
 
   /**
@@ -43,8 +38,7 @@ export default class SpotifyAuthService {
   //#region Helper Functions
   private async getCurrentAccessTokenAsync(): Promise<string> {
     try {
-      const { access_token: accessToken } =
-        this.getSpotifyAuthFromIntegration();
+      const { access_token: accessToken } = this.getSpotifyAuthFromIntegration();
 
       if (!(await this.tokenExpiredAsync(accessToken))) {
         return accessToken;
@@ -72,7 +66,14 @@ export default class SpotifyAuthService {
   }
 
   private getSpotifyAuthFromIntegration = (): AuthDefinition =>
-    integrationManager.getIntegrationById(namespace).definition.auth;
+    integration?.auth ?? {
+      access_token: "",
+      token_type: "",
+      expires_in: 0,
+      expires_on: "",
+      refresh_token: "",
+      scope: [],
+    };
 
   private async tokenExpiredAsync(accessToken: string | undefined) {
     if (!accessToken) return true;

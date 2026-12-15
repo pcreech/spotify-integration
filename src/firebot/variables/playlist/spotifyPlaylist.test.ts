@@ -44,7 +44,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns playlist with expected number of tracks when not passed argument", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response: any = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       undefined
     );
@@ -53,7 +53,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns field of playlist when passed field", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "name"
     );
@@ -61,7 +61,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns empty string when passed invalid field", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "invalid"
     );
@@ -69,7 +69,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns tracks of playlist when passed tracks", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "tracks"
     );
@@ -79,7 +79,7 @@ describe("Spotify - Playlist Replace Variable", () => {
 
   it("returns expected track of playlist when passed tracks and index", async () => {
     for (let i = 0; i < testPlaylist.tracks.length; i++) {
-      const response = await SpotifyPlaylistVariable.evaluator(
+      const response: any = await SpotifyPlaylistVariable.evaluator!(
         testTrigger,
         `tracks.${i}`
       );
@@ -90,7 +90,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns empty string when passed tracks and index less than 0", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "tracks.-1"
     );
@@ -98,7 +98,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns empty string when passed tracks and index out of bounds", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       `tracks.${testPlaylist.tracks.length}`
     );
@@ -106,7 +106,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns track field when passed tracks, index and field", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "tracks.0.title"
     );
@@ -114,7 +114,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns empty string when passed tracks, index and invalid field", async () => {
-    const response = await SpotifyPlaylistVariable.evaluator(
+    const response = await SpotifyPlaylistVariable.evaluator!(
       testTrigger,
       "tracks.0.invalid"
     );

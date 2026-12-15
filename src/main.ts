@@ -1,21 +1,24 @@
+import firebot, { Plugin } from "@crowbartools/firebot-types";
+import * as packageJson from "../package.json";
+import { namespace } from "./shared/constants";
+import { initFirebotContext, logger } from "@/firebot/context";
 import {
   generateSpotifyDefinition,
   generateSpotifyIntegration,
 } from "@/spotifyIntegration";
-import { Firebot } from "@crowbartools/firebot-custom-scripts-types";
-import * as packageJson from "../package.json";
-
-export const {
-  version,
-  name: namespace,
-  displayName: name,
-  description,
-  author,
-} = packageJson;
-
-import { chatFeedAlert, initModules } from "@oceanity/firebot-helpers/firebot";
-import { checkRemoteVersionAsync } from "./firebot/webhooks/versionCheck";
+import { AllSpotifyEffects } from "./firebot/effects";
+import { SpotifyEventSource } from "./firebot/events/spotifyEventSource";
+import { AllSpotifyReplaceVariables } from "./firebot/variables";
+import { AllSpotifyWebhooks } from "./firebot/webhooks";
 import { SpotifyService } from "./utils/spotify/index";
+import { integration } from "./spotifyIntegration";
+
+export const version = packageJson.version;
+export const name = packageJson.displayName;
+export const description = packageJson.description;
+export const author = packageJson.author;
+
+export { namespace };
 
 export let spotify: SpotifyService;
 
@@ -25,94 +28,93 @@ type Params = {
   spotifyCallbackHostname: string;
 };
 
-const script: Firebot.CustomScript<Params> = {
-  getScriptManifest: () => {
-    return {
-      name,
-      description,
-      author,
-      version,
-      firebotVersion: "5",
-    };
+const plugin: Plugin<Params> = {
+  manifest: {
+    name,
+    description,
+    author,
+    version,
+    repo: "https://github.com/pcreech/spotify-integration",
+    minimumFirebotVersion: { major: 5, minor: 67, patch: 0 },
+    icon: {
+      type: "font-awesome",
+      name: "fa-spotify",
+      color: "#1ed760",
+    },
   },
-  getDefaultParameters: () => {
-    return {
-      spotifyClientId: {
-        type: "string",
-        title: "Spotify Client Id",
-        default: "",
-        description:
-          "Client Id from an application registered at developer.spotify.com",
+  parametersSchema: [
+    {
+      name: "spotifyClientId",
+      type: "string",
+      title: "Spotify Client ID",
+      default: "",
+      description:
+        "Client ID from an application registered at developer.spotify.com",
+      validation: { required: true },
+    },
+    {
+      name: "spotifyClientSecret",
+      type: "password",
+      title: "Spotify Client Secret",
+      default: "",
+      description:
+        "Client Secret from an application registered at developer.spotify.com",
+      validation: { required: true },
+    },
+    {
+      name: "spotifyCallbackHostname",
+      type: "string",
+      title: "Spotify Callback Hostname",
+      default: "127.0.0.1",
+      description: "Callback hostname for the Spotify API.",
+      validation: { required: true },
+    },
+  ],
+  registers: {
+    effects: AllSpotifyEffects,
+    eventSources: [SpotifyEventSource],
+    variables: AllSpotifyReplaceVariables,
+    integrations: [
+      ({ parameters }) => {
+        const pluginParameters = parameters as Params;
+        return generateSpotifyIntegration(
+          {
+            id: pluginParameters.spotifyClientId,
+            secret: pluginParameters.spotifyClientSecret,
+          },
+          pluginParameters.spotifyCallbackHostname
+        );
       },
-
-      spotifyClientSecret: {
-        type: "string",
-        title: "Spotify Client Secret",
-        default: "",
-        description:
-          "Client Secret from an application registered at developer.spotify.com",
-      },
-
-      spotifyCallbackHostname: {
-        type: "string",
-        title: "Spotify Callback Hostname",
-        default: "127.0.0.1",
-        description: "Callback Hostname for the Spotify API.",
-      },
-    };
+    ],
+    httpRoutes: () => ({
+      prefix: namespace,
+      routes: AllSpotifyWebhooks.map(([path, method, handler]) => ({
+        path,
+        method,
+        handler,
+      })),
+    }),
   },
-  run: async (runRequest) => {
-    const { spotifyClientId, spotifyClientSecret, spotifyCallbackHostname } =
-      runRequest.parameters;
-    const { integrationManager, logger } = runRequest.modules;
+  onLoad: async ({ parameters }) => {
+    initFirebotContext(firebot);
 
-    const paramErrors = Object.entries(runRequest.parameters)
-      .filter(([_, value]) => !value)
-      .map(([key]) =>
-        key
-          .replace(/([a-z])([A-Z])/g, "$1 $2")
-          .replace(/^\w/, (c) => c.toUpperCase())
-      );
-
-    if (paramErrors.length) {
-      logger.error(`Missing required parameters: ${paramErrors.join(", ")}`);
+    if (
+      !parameters.spotifyClientId ||
+      !parameters.spotifyClientSecret ||
+      !parameters.spotifyCallbackHostname
+    ) {
+      logger.error("Spotify Integration is missing required configuration.");
       return;
     }
 
     spotify = new SpotifyService();
-
-    // Setup globals
-    initModules(runRequest.modules);
-
-    const client: ClientCredentials = {
-      id: spotifyClientId,
-      secret: spotifyClientSecret,
-    };
-
-    const [definition, integration] = [
-      generateSpotifyDefinition(client, spotifyCallbackHostname),
-      generateSpotifyIntegration(client),
-    ];
-
-    // Register integration
-    integrationManager.registerIntegration({
-      definition,
-      integration,
-    });
-
-    //@ts-expect-error ts2339
-    runRequest.modules.twitchChat.on("connected", async () => {
-      const updateResponse = await checkRemoteVersionAsync();
-
-      if (!updateResponse.newVersionAvailable) return;
-
-      await chatFeedAlert(
-        `A new update of Spotify Integration by Oceanity is available (${updateResponse.localVersion} -> ${updateResponse.remoteVersion})! Visit https://github.com/Oceanity/firebot-spotify/releases/latest to download it!`
-      );
-    });
-
     await spotify.init();
+
+    logger.info("Spotify Integration loaded.");
+  },
+  onUnload: () => {
+    integration?.removeAllListeners();
   },
 };
 
-export default script;
+export default plugin;

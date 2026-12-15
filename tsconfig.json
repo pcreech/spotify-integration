@@ -24,7 +24,7 @@
       "ts-jest/*": ["./node_modules/ts-jest/dist/*"]
     },
     "lib": ["es5", "es6", "dom", "dom.iterable"],
-    "types": ["jest", "node", "node/http"],
+    "types": ["jest", "node"],
     "skipLibCheck": true
   },
   "include": ["./src/**/*"],

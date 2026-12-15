@@ -31,7 +31,7 @@ describe("Spotify - Track Replace Variable", () => {
   });
 
   it("returns all details on current track", async () => {
-    const response = await RawSpotifyTrackVariable.evaluator(testTrigger);
+    const response: any = await RawSpotifyTrackVariable.evaluator!(testTrigger);
     expect(response).toEqual(testTrack);
     expect(response.name).toEqual(name);
     expect(response.id).toEqual(id);
@@ -42,7 +42,7 @@ describe("Spotify - Track Replace Variable", () => {
       get: jest.fn(() => undefined),
       configurable: true,
     });
-    const response = await RawSpotifyTrackVariable.evaluator(testTrigger);
+    const response = await RawSpotifyTrackVariable.evaluator!(testTrigger);
     expect(response).toEqual(null);
   });
 
@@ -51,7 +51,7 @@ describe("Spotify - Track Replace Variable", () => {
       get: jest.fn(() => null),
       configurable: true,
     });
-    const response = await RawSpotifyTrackVariable.evaluator(testTrigger);
+    const response = await RawSpotifyTrackVariable.evaluator!(testTrigger);
     expect(response).toEqual(null);
   });
 });

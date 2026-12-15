@@ -1,7 +1,7 @@
 import { spotify } from "@/main";
 import { trackSummaryFromDetails } from "@/utils/spotify/player/track";
-import { Firebot } from "@crowbartools/firebot-custom-scripts-types";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import type { EffectType } from "@crowbartools/firebot-types";
+import { logger } from "@/firebot/context";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 
 type EffectParams = {
@@ -12,7 +12,7 @@ type EffectParams = {
   allowDuplicates: boolean;
 };
 
-export const SpotifyFindAndEnqueueTrackEffect: Firebot.EffectType<EffectParams> =
+export const SpotifyFindAndEnqueueTrackEffect: EffectType<EffectParams> =
   {
     definition: {
       id: "request-song",

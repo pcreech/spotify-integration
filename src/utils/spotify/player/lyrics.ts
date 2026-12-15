@@ -1,4 +1,4 @@
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 import { delay } from "@utils/time";
 import { SpotifyService } from "@utils/spotify";

@@ -1,8 +1,8 @@
 import { spotify } from "@/main";
 import { OutputDataType } from "@/shared/variable-constants";
 import { objectWalkPath } from "@oceanity/firebot-helpers/object";
-import { ReplaceVariable } from "@crowbartools/firebot-custom-scripts-types/types/modules/replace-variable-manager";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { ReplaceVariable } from "@crowbartools/firebot-types";
+import { logger } from "@/firebot/context";
 
 export const RawSpotifyQueueVariable: ReplaceVariable = {
   definition: {

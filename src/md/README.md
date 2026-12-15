@@ -1,122 +1,70 @@
-# Spotify Integration by Oceanity <sub style="color:gray">$PROJECT_VERSION</sub>
+# Spotify Integration (unofficial) <sub style="color:gray">$PROJECT_VERSION</sub>
 
-This is a Firebot Script that will allow you to integrate Spotify functionality and information into your Firebot setup. Due to very stict limits on Spotify's API, it does require that you make your own application in Spotify's developer portal and supply your own Client ID and Secret.
+An independent, unofficial Firebot plugin for Spotify playback control,
+queueing, events, variables, and lyrics forwarding.
 
-1. [Setup](#Setup)
-2. [Features](#Features)
+> This project is a modified derivative of
+> [Oceanity/firebot-spotify](https://github.com/Oceanity/firebot-spotify).
+> It is maintained independently and is not endorsed by Oceanity, Firebot, or
+> Spotify. Modified for the Firebot 5.67 plugin API on 2026-12-15.
 
-<div id="Setup" />
+## Requirements
 
-### Setup
+- Firebot **5.67.0 or newer**
+- A Spotify account; Spotify Premium is required for playback control
+- A Spotify Developer application with your own client ID and secret
 
-- Log in to your Spotify Account on https://developer.spotify.com/ and click "Create app"
-  - App name and description can be whatever you want
-  - Website is optional, also doesn't matter what you use here
-  - Callback Url must be `http://127.0.0.1:7472/api/v1/auth/callback`
-  - API/SDKs to use are Web API and Web Playback API
-  - Click checkbox to agree with Spotify's TOS and Design Guidelines
-- Take note of the Client ID and Client Secret, these are required to use this script
-- In Firebot, go to Settings > Scripts
-  - Enable Custom Scripts if they are not currently enabled
-  - Click Manage Startup Scripts
-  - Click Add New Script
-  - Click the "scripts folder" link to open the Scripts Folder and place `oceanitySpotifyIntegration.js` there
-  - Refresh the list of scripts and pick `oceanitySpotifyIntegration.js` from the dropdown
-  - In Client Id and Client Secret fields, copy in the two codes from earlier
-- Go to Settings > Integrations and click Link next to Spotify (by Oceanity)
-  - Log in and authorize on the page that pops up
-- You should now have the ability to use this script's Effects, Events and Replace Variables in Firebot
+## Setup
 
-### Updating
+1. Create an application at <https://developer.spotify.com/>.
+2. Set its redirect URI to:
+   `http://127.0.0.1:7472/api/v1/auth/callback`
+3. Install `spotifyIntegration.js` through Firebot's Plugin Manager, or copy
+   the release artifact into the Firebot plugins directory.
+4. Configure the Spotify client ID, client secret, and callback hostname in
+   the plugin settings.
+5. Open Firebot's Integrations settings and link Spotify.
 
-- Overwrite existing `oceanitySpotifyIntegration.js` with new version
-- Restart Firebot
+## Features
 
-### Lyrics Setup
+### Effects
 
-- Install Tampermonkey from https://www.tampermonkey.net/
-  - Google Chrome and other Chromium browsers may need to follow instructions here https://www.tampermonkey.net/faq.php#Q209 for this script to work
-- Click the lyricsGrabber.user.js file included with the latest Release
-- Tampermonkey should prompt you to install the script, click Install
-- Visit https://open.spotify.com/lyrics and you should see a modal on the site for the plugin
-- As long as the lyrics pane is open, any songs with Lyrics will now forward those to Firebot (they will not render in the browser, this is normal)
+- Change playback state
+- Change repeat mode
+- Change volume
+- Find and enqueue a track
+- Seek to a position
+- Skip track
+- Cancel user queues
 
-<div id="Features" />
+### Events
 
-### Features
+- Lyrics changed
+- Playback state changed
+- Playlist changed
+- Tick
+- Track changed
+- Track auto-skipped
+- Volume changed
 
-This script adds the following features to Firebot
+### Replace variables
 
-**Spotify Premium Required**
+The plugin provides Spotify player, track, playlist, queue, and lyrics
+variables, including raw Spotify response objects. See the source release
+notes for the complete variable list.
 
-- Effects
-  - Change Playback State
-  - Change Repeat Mode
-  - Change Volume
-  - Find and Enqueue Track
-  - Seek to Position
-  - Skip Track
+### Lyrics
 
-**Any Spotify Account**
+The optional `lyricsGrabber.user.js` Tampermonkey script forwards lyrics from
+Spotify's lyrics page to Firebot.
 
-- Replace Variables
-  - Lyrics
-    - spotifyLyricsCurrentLine: `string`
-    - spotifyTrackHasLyrics: `bool`
-  - Player
-    - spotifyIsPlaying: `bool`
-    - spotifyPlayerRelativeVolume: `float`
-    - spotifyPlayerVolume: `integer`
-  - Playlist
-    - rawSpotifyPlaylist: `object`
-      - See [Response Sample](https://developer.spotify.com/documentation/web-api/reference/get-playlist) for details
-    - spotifyIsPlaylistActive: `bool`
-    - spotifyPlaylist: `object`
-      - spotifyPlaylist[id]: `string`
-      - spotifyPlaylist[name]: `string`
-      - spotifyPlaylist[description]: `string`
-      - spotifyPlaylist[length]: `integer`
-      - spotifyPlaylist[coverImageUrl]: `string`
-      - spotifyPlaylist[owner]: `string`
-      - spotifyPlaylist[ownerUrl]: `string`
-      - ## spotifyPlaylist[tracks]: `array`
-      - spotifyPlaylist[url]: `string`
-      - spotifyPlaylist[uri]: `string`
-  - Track
-    - rawSpotifyTrack: `object`
-      - See [Response Sample](https://developer.spotify.com/documentation/web-api/reference/get-track) for details
-    - spotifyTrack: `object`
-      - spotifyTrack[id]: `string`
-      - spotifyTrack[title]: `string`
-      - spotifyTrack[artist]: `string`
-      - spotifyTrack[artists]: `string[]`
-      - spotifyTrack[album]: `string`
-      - spotifyTrack[albumArtUrl]: `string`
-      - spotifyTrack[duration]: `string`
-      - spotifyTrack[durationMs]: `integer`
-      - spotifyTrack[position]: `string`
-      - spotifyTrack[positionMs]: `integer`
-      - spotifyTrack[relativePosition]: `float`
-      - spotifyTrack[url]: `string`
-      - spotifyTrack[uri]: `string`
-  - Queue
-    - rawSpotifyQueue: `object`
-      - See [Response Sample](https://developer.spotify.com/documentation/web-api/reference/get-queue) for details
-    - spotifyQueue: `object`
-      - spotifyQueue[0..20]: `object` (same structure as spotifyTrack var)
-        - spotifyQueue[0.title]: `string`
-        - spotifyQueue[0.artist]: `string`
-        - etc.
-    - spotifyUserQueues: `object`
-      - spotifyQueue[0..inf]: `object`
-        - spotifyQueue[0.queuedBy]: `string`
-        - spotifyQueue[0.position]: `number`
-        - spotifyQueue[0.track]: `object` (same structure as spotifyTrack var)
-- Events
-  - Lyrics Changed
-  - Playback State Changed
-  - Playlist Changed
-  - Tick
-  - Track Changed
-  - Track Auto-Skipped
-  - Volume Changed
+## Development
+
+```bash
+npm ci
+npm test
+npm run build
+```
+
+This project is licensed under the GNU General Public License, version 3.
+See [LICENSE](https://github.com/pcreech/spotify-integration/blob/main/LICENSE).

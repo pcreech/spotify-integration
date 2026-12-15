@@ -29,7 +29,7 @@ describe("Spotify - Track Replace Variable", () => {
   });
 
   it("returns currently playing track when not passed argument", async () => {
-    const response = await SpotifyTrackVariable.evaluator(
+    const response = await SpotifyTrackVariable.evaluator!(
       testTrigger,
       undefined
     );
@@ -37,12 +37,12 @@ describe("Spotify - Track Replace Variable", () => {
   });
 
   it("returns field of currently playing track when passed field", async () => {
-    const response = await SpotifyTrackVariable.evaluator(testTrigger, "title");
+    const response = await SpotifyTrackVariable.evaluator!(testTrigger, "title");
     expect(response).toEqual(testTrack.title);
   });
 
   it("returns empty string when passed invalid field", async () => {
-    const response = await SpotifyTrackVariable.evaluator(
+    const response = await SpotifyTrackVariable.evaluator!(
       testTrigger,
       "invalid"
     );
@@ -54,7 +54,7 @@ describe("Spotify - Track Replace Variable", () => {
       get: jest.fn(() => undefined),
       configurable: true,
     });
-    const response = await SpotifyTrackVariable.evaluator(testTrigger, "title");
+    const response = await SpotifyTrackVariable.evaluator!(testTrigger, "title");
     expect(response).toEqual("");
   });
 });

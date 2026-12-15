@@ -1,11 +1,11 @@
 import { spotify } from "@/main";
-import { Firebot } from "@crowbartools/firebot-custom-scripts-types";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import type { EffectType } from "@crowbartools/firebot-types";
+import { logger } from "@/firebot/context";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
 
 type EffectParams = { username: string; amount: string };
 
-export const SpotifyCancelUserQueuesEffect: Firebot.EffectType<EffectParams> = {
+export const SpotifyCancelUserQueuesEffect: EffectType<EffectParams> = {
   definition: {
     id: "skip-user-queues",
     name: "Spotify Premium: Cancel User Queues",

@@ -1,6 +1,6 @@
 import "@/mocks/firebot";
 import { delay, now } from "@utils/time";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 
 describe("Time Helpers", () => {
   describe("delay", () => {

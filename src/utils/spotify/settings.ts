@@ -1,5 +1,4 @@
-import { JsonDB } from "node-json-db";
-import { jsonDb } from "@oceanity/firebot-helpers/firebot";
+import { Config, JsonDB } from "node-json-db";
 import { SpotifyService } from ".";
 import { dirname, resolve } from "path";
 import { ensureDir } from "fs-extra";
@@ -17,7 +16,7 @@ export class SpotifySettingsService {
 
   constructor(
     spotifyService: SpotifyService,
-    path: string = "./oceanitySpotifySettings.json"
+    path: string = "./spotifyIntegrationSettings.json"
   ) {
     this.path = resolve(__dirname, path);
     this.spotify = spotifyService;
@@ -30,8 +29,7 @@ export class SpotifySettingsService {
 
     await ensureDir(dir);
 
-    // @ts-expect-error ts18046
-    this._db = new jsonDb(this.path, true, true);
+    this._db = new JsonDB(new Config(this.path, true, true));
     this._ready = true;
   }
 

@@ -30,7 +30,7 @@ describe("Spotify - Raw Queue Replace Variable", () => {
   })
 
   it("returns all details on current queue", async () => {
-    const response = await RawSpotifyQueueVariable.evaluator(testTrigger);
+    const response = await RawSpotifyQueueVariable.evaluator!(testTrigger);
     expect(response).toEqual(testQueue);
   });
 
@@ -39,7 +39,7 @@ describe("Spotify - Raw Queue Replace Variable", () => {
       .spyOn(spotify.player.queue, "getAsync")
       .mockResolvedValue(null);
 
-    const response = await RawSpotifyQueueVariable.evaluator(testTrigger);
+    const response = await RawSpotifyQueueVariable.evaluator!(testTrigger);
     expect(response).toEqual("");
   });
 
@@ -48,7 +48,7 @@ describe("Spotify - Raw Queue Replace Variable", () => {
       .spyOn(spotify.player.queue, "getAsync")
       .mockResolvedValue(null);
 
-    const response = await RawSpotifyQueueVariable.evaluator(testTrigger);
+    const response = await RawSpotifyQueueVariable.evaluator!(testTrigger);
     expect(response).toEqual("");
   });
 });

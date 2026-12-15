@@ -72,7 +72,7 @@ describe("Spotify - User Queues Replace Variable", () => {
   });
 
   it("returns queue of expected number of non-skipped tracks when not passed argument", async () => {
-    const response = await SpotifyUserQueuesVariable.evaluator(
+    const response: any = await SpotifyUserQueuesVariable.evaluator!(
       testTrigger,
       undefined
     );
@@ -84,7 +84,7 @@ describe("Spotify - User Queues Replace Variable", () => {
   });
 
   it("returns queue of expected number of non-skipped tracks from specified user when passed username", async () => {
-    const response = await SpotifyUserQueuesVariable.evaluator(
+    const response: any = await SpotifyUserQueuesVariable.evaluator!(
       testTrigger,
       expectedUsername
     );
@@ -103,7 +103,7 @@ describe("Spotify - User Queues Replace Variable", () => {
   });
 
   it("returns empty queue when passed an unexpected username", async () => {
-    const response = await SpotifyUserQueuesVariable.evaluator(
+    const response = await SpotifyUserQueuesVariable.evaluator!(
       testTrigger,
       "not a real user"
     );

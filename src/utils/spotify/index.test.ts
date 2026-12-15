@@ -2,7 +2,7 @@ import "@/mocks/firebot";
 import { SpotifyService } from "@utils/spotify";
 import { jest } from "@jest/globals";
 import { getTestTrack, testSearchResponse } from "@/testData";
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 
 describe("Spotify Service", () => {
   let spotify: SpotifyService;

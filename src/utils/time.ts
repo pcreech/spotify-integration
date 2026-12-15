@@ -1,4 +1,4 @@
-import { logger } from "@oceanity/firebot-helpers/firebot";
+import { logger } from "@/firebot/context";
 
 // Re-declaring because performance.now() is readonly in github environment, can't mock
 export const now = (): number => performance.now();

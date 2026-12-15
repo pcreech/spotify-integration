@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 
-jest.mock("@oceanity/firebot-helpers/firebot", () => ({
+jest.mock("@/firebot/context", () => ({
   logger: {
     info: jest.fn(),
     debug: jest.fn(),
@@ -8,7 +8,7 @@ jest.mock("@oceanity/firebot-helpers/firebot", () => ({
     error: jest.fn(),
   },
   chatFeedAlert: jest.fn(),
-  integrationManager: {
-    getIntegrationById: jest.fn(() => null),
+  eventManager: {
+    triggerEvent: jest.fn(),
   },
 }));

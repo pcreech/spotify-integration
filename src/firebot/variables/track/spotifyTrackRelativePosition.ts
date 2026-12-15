@@ -1,6 +1,7 @@
+import type { Trigger } from "@crowbartools/firebot-types";
 import { spotify } from "@/main";
-import { chatFeedAlert } from "@oceanity/firebot-helpers/firebot"
-import { ReplaceVariable } from "@crowbartools/firebot-custom-scripts-types/types/modules/replace-variable-manager";
+import { chatFeedAlert } from "@/firebot/context"
+import { ReplaceVariable } from "@crowbartools/firebot-types";
 import { getTriggerSource } from "@oceanity/firebot-helpers/string";
 
 let hasAlerted = false;

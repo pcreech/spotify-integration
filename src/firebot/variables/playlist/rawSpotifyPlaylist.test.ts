@@ -31,7 +31,7 @@ describe("Spotify - Playlist Replace Variable", () => {
   });
 
   it("returns all details on current playlist", async () => {
-    const response = await RawSpotifyPlaylistVariable.evaluator(testTrigger);
+    const response = await RawSpotifyPlaylistVariable.evaluator!(testTrigger);
     expect(response).toEqual(testPlaylist);
   });
 
@@ -40,7 +40,7 @@ describe("Spotify - Playlist Replace Variable", () => {
       get: jest.fn(() => undefined),
       configurable: true,
     });
-    const response = await RawSpotifyPlaylistVariable.evaluator(testTrigger);
+    const response = await RawSpotifyPlaylistVariable.evaluator!(testTrigger);
     expect(response).toEqual("");
   });
 
@@ -49,7 +49,7 @@ describe("Spotify - Playlist Replace Variable", () => {
       get: jest.fn(() => null),
       configurable: true,
     });
-    const response = await RawSpotifyPlaylistVariable.evaluator(testTrigger);
+    const response = await RawSpotifyPlaylistVariable.evaluator!(testTrigger);
     expect(response).toEqual("");
   });
 });
