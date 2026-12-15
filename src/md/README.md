@@ -61,7 +61,8 @@ notes for the complete variable list.
 ### Lyrics
 
 The optional `lyricsGrabber.user.js` Tampermonkey script forwards lyrics from
-Spotify's lyrics page to Firebot.
+Spotify's lyrics page to Firebot. Install the fork's copy after upgrading;
+Firebot's plugin API changes the route base from `/integrations` to `/plugins`.
 
 ## Development
 

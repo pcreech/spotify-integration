@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Lyric Grabber
-// @namespace    https://oceanity.github.io
+// @namespace    https://github.com/pcreech/spotify-integration
 // @version      $PROJECT_VERSION
 // @description  Sends Spotify lyrics to Firebot
-// @author       Oceanity
+// @author       pcreech
 // @match        https://open.spotify.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=spotify.com
 // @grant        none
@@ -35,7 +35,7 @@
     localStorage.setItem(FIREBOT_HOST_KEY, firebotHost);
   }
 
-  const firebotApiUrl = () => `${firebotHost}/integrations/oceanity-spotify`;
+  const firebotApiUrl = () => `${firebotHost}/plugins/oceanity-spotify`;
 
   // Overload Fetch
   window.fetch = async (...args) => {
@@ -188,7 +188,6 @@
       if (firebotConnected) {
         firebotConnectedLight.style.background = "green";
         firebotConnectedText.innerHTML = "Connected to Firebot";
-        checkFirebotVersion();
         return;
       }
     } catch (error) {}
@@ -200,7 +199,7 @@
   //#endregion
 
   const overlayBody = createDomElement("div", {
-    html: `<h2>Lyrics Grabber <span style="font-size:0.75em; color: rgba(255,255,255,0.7)">(by Oceanity)</span></h2>
+     html: `<h2>Lyrics Grabber <span style="font-size:0.75em; color: rgba(255,255,255,0.7)">(unofficial)</span></h2>
              <label>Firebot Host</label>`,
     css: {
       display: "flex",
@@ -244,35 +243,6 @@
 
   document.body.prepend(overlay);
 
-
-  async function checkFirebotVersion() {
-
-    // Check for new version
-    console.log(`Checking for new vesrion at ${firebotApiUrl()}/version?v=${version}`);
-    const versionCheckResponse = await originalFetch(`${firebotApiUrl()}/version?v=${version}`);
-
-    if (versionCheckResponse.ok) {
-      const {
-        localVersion,
-        remoteVersion,
-        newVersionAvailable
-      } = await versionCheckResponse.json();
-
-      if (newVersionAvailable) {
-        console.log(`New version available: ${localVersion} -> ${remoteVersion}`);
-
-        const versionCheckModal = createDomElement("div", {
-          className: "oceanity-spotify-new-version",
-          html: `
-          <h3>New version available! ${localVersion} -> ${remoteVersion}</h3>
-          <p>Click <a href="https://github.com/Oceanity/firebot-spotify/releases/latest" target="_blank">here</a> to download the latest version.</p>
-        `
-        });
-
-        overlay.insertBefore(versionCheckModal, connectionPanel);
-      }
-    }
-  }
 
   // Firebot functions
   async function saveLyricsToFirebotAsync(id, data) {
