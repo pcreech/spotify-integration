@@ -19,11 +19,16 @@ queueing, events, variables, and lyrics forwarding.
 1. Create an application at <https://developer.spotify.com/>.
 2. Set its redirect URI to:
    `http://127.0.0.1:7472/api/v1/auth/callback`
-3. Install `spotifyIntegration.js` through Firebot's Plugin Manager, or copy
+3. Install `oceanitySpotifyIntegration.js` through Firebot's Plugin Manager, or copy
    the release artifact into the Firebot plugins directory.
 4. Configure the Spotify client ID, client secret, and callback hostname in
    the plugin settings.
 5. Open Firebot's Integrations settings and link Spotify.
+
+The artifact intentionally retains the legacy filename and Firebot registration
+IDs so existing Oceanity startup-script configurations can be migrated without
+renaming effects, variables, events, or integration data. The plugin manifest,
+source package, and repository identify this as an independent project.
 
 ## Features
 

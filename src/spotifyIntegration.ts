@@ -1,4 +1,4 @@
-import { namespace } from "@/shared/constants";
+import { legacyNamespace } from "@/shared/constants";
 import ResponseError from "@models/responseError";
 import type {
   IntegrationController,
@@ -82,7 +82,7 @@ export const generateSpotifyDefinition = (
   client: ClientCredentials,
   redirectUriHost = "127.0.0.1"
 ): IntegrationDefinition => ({
-  id: namespace,
+  id: legacyNamespace,
   name: "Spotify",
   description:
     "Integrations with Spotify that can show now playing information and control your Spotify devices.",
@@ -90,7 +90,7 @@ export const generateSpotifyDefinition = (
   linkType: "auth",
   settingCategories: {},
   authProviderDetails: {
-    id: namespace,
+    id: legacyNamespace,
     name: "Spotify",
     redirectUriHost,
     client,

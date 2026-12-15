@@ -1,6 +1,7 @@
 import firebot, { Plugin } from "@crowbartools/firebot-types";
+import type { EffectType } from "@crowbartools/firebot-types";
 import * as packageJson from "../package.json";
-import { namespace } from "./shared/constants";
+import { legacyNamespace, namespace } from "./shared/constants";
 import { initFirebotContext, logger } from "@/firebot/context";
 import {
   generateSpotifyDefinition,
@@ -27,6 +28,14 @@ type Params = {
   spotifyClientSecret: string;
   spotifyCallbackHostname: string;
 };
+
+const legacyEffects = AllSpotifyEffects.map((effect) => ({
+  ...effect,
+  definition: {
+    ...effect.definition,
+    id: `${legacyNamespace}:${effect.definition.id}`,
+  },
+})) as EffectType<any, any>[];
 
 const plugin: Plugin<Params> = {
   manifest: {
@@ -71,7 +80,7 @@ const plugin: Plugin<Params> = {
     },
   ],
   registers: {
-    effects: AllSpotifyEffects,
+    effects: legacyEffects,
     eventSources: [SpotifyEventSource],
     variables: AllSpotifyReplaceVariables,
     integrations: [
@@ -87,7 +96,7 @@ const plugin: Plugin<Params> = {
       },
     ],
     httpRoutes: () => ({
-      prefix: namespace,
+      prefix: legacyNamespace,
       routes: AllSpotifyWebhooks.map(([path, method, handler]) => ({
         path,
         method,
@@ -117,4 +126,20 @@ const plugin: Plugin<Params> = {
   },
 };
 
-export default plugin;
+/**
+ * Firebot 5.67 calls this legacy method while migrating startup-script
+ * webhook records. It is deliberately limited to the compatibility surface;
+ * the actual exported plugin manifest remains this fork's identity.
+ */
+const pluginWithLegacyMigrationManifest = Object.assign(plugin, {
+  getScriptManifest: async () => ({
+    name: "Spotify (by Oceanity)",
+    description:
+      "Legacy compatibility manifest for migrating Oceanity's Spotify startup script",
+    author: "Oceanity",
+    version: "0.7.9",
+    firebotVersion: "5" as const,
+  }),
+});
+
+export default pluginWithLegacyMigrationManifest;

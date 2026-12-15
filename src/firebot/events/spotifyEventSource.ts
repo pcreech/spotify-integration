@@ -1,7 +1,7 @@
-import { namespace } from "@/shared/constants";
+import { legacyNamespace } from "@/shared/constants";
 
 export const SpotifyEventSource = {
-  id: namespace,
+  id: legacyNamespace,
   name: "Spotify Integration",
   description: "Events related to the unofficial Spotify integration",
   events: [

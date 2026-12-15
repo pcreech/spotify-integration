@@ -1,7 +1,7 @@
 {
   "name": "pcreech-spotify",
   "displayName": "Spotify Integration (unofficial)",
-  "pluginOutputName": "spotifyIntegration",
+  "pluginOutputName": "oceanitySpotifyIntegration",
   "version": "0.8.0",
   "description": "Adds Spotify events, effects and variables to Firebot",
   "main": "",

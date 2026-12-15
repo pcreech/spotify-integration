@@ -1,6 +1,6 @@
 import { eventManager, logger } from "@/firebot/context";
 import { getErrorMessage } from "@oceanity/firebot-helpers/string";
-import { namespace } from "@/shared/constants";
+import { legacyNamespace } from "@/shared/constants";
 
 export class SpotifyEventService {
   constructor() {}
@@ -19,7 +19,7 @@ export class SpotifyEventService {
     isManual = false
   ) {
     try {
-      eventManager.triggerEvent(namespace, eventId, meta, isManual);
+      eventManager.triggerEvent(legacyNamespace, eventId, meta, isManual);
     } catch (error) {
       logger.error(getErrorMessage(error), error);
     }
