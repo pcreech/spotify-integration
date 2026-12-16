@@ -75,5 +75,5 @@ npm run build
 This project is licensed under the GNU General Public License, version 3.
 See [LICENSE](https://github.com/pcreech/spotify-integration/blob/main/LICENSE).
 
-Development and AI-assistance practices are documented in the repository's
-`CONTRIBUTING.md` and `AI_POLICY.md`.
+Development and AI-assistance practices are documented in
+[CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
